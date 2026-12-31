@@ -56,7 +56,7 @@ services:
         condition: service_started
 
   catalog:
-    image: ${MSOA_REGISTRY:-mohamedelaazzaoui00/project-of-microservice}:catalog-v${MSOA_VERSION:-1.2.0}
+    image: redlerty/catalog-service:catalog-v1.2.0
     environment:
       <<: *security
       JWT_JWKS_URI: http://keycloak:8080/realms/msoa/protocol/openid-connect/certs
@@ -69,7 +69,7 @@ services:
         condition: service_healthy
 
   inventory:
-    image: ${MSOA_REGISTRY:-mohamedelaazzaoui00/project-of-microservice}:inventory-v${MSOA_VERSION:-1.2.0}
+    image: moonlight2322/inventory-service:group-v1.2.0
     environment:
       <<: [*security, *data]
       DB_HOST: postgres
